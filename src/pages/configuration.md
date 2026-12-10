@@ -50,7 +50,7 @@ All options available when defining a chart:
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `type` | string | Chart type (required): `donut`, `stacked-bar`, `stacked-column`, `line`, `timeseries`, `bubble`, `scatter`, `sankey` |
+| `type` | string | Chart type (required): `donut`, `stacked-bar`, `stacked-column`, `line`, `timeseries`, `bubble`, `scatter`, `sankey`, `gauge` |
 | `title` | string | Chart title |
 | `subtitle` | string | Subtitle below title |
 | `file` | string | Path to CSV file (relative to `dataDir`) |
@@ -60,6 +60,10 @@ All options available when defining a chart:
 | `proportional` | boolean | Maintain data aspect ratio (scatter, sankey) |
 | `center` | object | Donut center content |
 | `showPercentages` | boolean | Show percentages in donut legend |
+| `value` | number | Gauge value |
+| `min` / `max` | number | Gauge scale (default: 0–100 as a percentage) |
+| `target` | number/object | Gauge target, or `{ value, label }` |
+| `label` | string | Text below the gauge value |
 | `legend` | boolean | Show/hide legend (default: true) |
 | `animate` | boolean | Override global animation setting |
 | `lines` | boolean | Show connecting lines (line charts, default: true) |
@@ -309,6 +313,24 @@ charts:
     proportional: true
     legend: true
     animate: true
+```
+
+### Gauge Chart
+
+```yaml
+charts:
+  example:
+    type: gauge
+    title: "Uptime"
+    value: 99.2
+    min: 95                      # Omit min and max for a 0–100% scale
+    max: 100
+    target:
+      value: 99.5
+      label: SLA
+    label: "Last 30 days"
+    format:
+      decimals: 1
 ```
 
 ### Donut/Pie Chart

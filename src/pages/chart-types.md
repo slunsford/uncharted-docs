@@ -99,11 +99,30 @@ charts:
     y:
       title: Temperature (°C)
     lines: false
+  gauge-demo:
+    type: gauge
+    title: Sprint Completion
+    value: 72
+    target: 85
+    label: Complete
+  gauge-custom:
+    type: gauge
+    title: Quarterly Revenue
+    value: 1350000
+    min: 0
+    max: 2000000
+    target:
+      value: 1500000
+      label: Plan
+    label: Booked
+    format:
+      compact: true
+      currency: { symbol: "$" }
 ---
 
 ## Overview
 
-Uncharted supports eight chart types, each suited for different data visualization needs.
+Uncharted supports nine chart types, each suited for different data visualization needs.
 
 | Type | Description | Negative Values |
 |------|-------------|-----------------|
@@ -115,6 +134,7 @@ Uncharted supports eight chart types, each suited for different data visualizati
 | `bubble` | Categorical X, continuous Y with variable dot sizes | Yes |
 | `scatter` | XY scatter plot with continuous axes | Yes (X and Y) |
 | `sankey` | Flow diagram showing relationships between nodes | No |
+| `gauge` | Single value on a semicircle scale, with optional target | Yes (via `min`) |
 
 ## Donut Charts
 
@@ -578,3 +598,65 @@ Nodes are automatically arranged into levels based on the flow relationships.
 | `proportional` | false | Force proportional node heights for data integrity |
 
 Use `proportional: true` to ensure node heights are strictly proportional to their values. The chart will grow as tall as needed to keep the smallest node visible, which may significantly increase the chart height when data values vary widely.
+
+## Gauge Charts
+
+Gauge charts show a single value on a semicircle scale. Unlike other chart types, a gauge has no rows or columns, so it takes its value directly from the chart definition in YAML frontmatter or a global data file (YAML or JSON). `file` and `data` are ignored.
+
+```yaml
+charts:
+  gauge-demo:
+    type: gauge
+    title: Sprint Completion
+    value: 72
+    target: 85
+    label: Complete
+```
+
+<div class="chart-example">
+
+{% chart "gauge-demo" %}
+
+</div>
+
+### Scale
+
+With neither `min` nor `max` set, the gauge uses a percentage scale from 0 to 100 and adds `%` to the value, scale and target. Set either bound to use a custom scale; values are then shown with the chart's `format`:
+
+```yaml
+charts:
+  gauge-custom:
+    type: gauge
+    title: Quarterly Revenue
+    value: 1350000
+    min: 0
+    max: 2000000
+    target:
+      value: 1500000
+      label: Plan
+    label: Booked
+    format:
+      compact: true
+      currency: { symbol: "$" }
+```
+
+<div class="chart-example">
+
+{% chart "gauge-custom" %}
+
+</div>
+
+Values outside the scale are shown as-is in the center, but the arc stops at the nearest end.
+
+### Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `value` | — | Current value (required) |
+| `min` | `0` | Scale minimum |
+| `max` | `100` | Scale maximum |
+| `target` | — | Target value as a number, or `{ value, label }` to rename the legend entry |
+| `label` | — | Text shown below the value |
+| `format` | — | [Number formatting](/formatting/) for the value, scale and target |
+
+When `value` is at or above `target`, the chart gets a `chart-gauge-met` class you can style. See [Styling](/styling/#gauge-charts).

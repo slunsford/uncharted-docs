@@ -31,6 +31,8 @@ Override the default color palette and sizing with CSS custom properties:
   --chart-column-width: 1rem;
   --chart-donut-size: 20rem;
   --chart-donut-hole: 30%;
+  --chart-gauge-size: 20rem;
+  --chart-gauge-hole: 60%;
 
   /* Dot sizes */
   --chart-dot-size: 0.75rem;
@@ -96,6 +98,8 @@ Or use named colors to style specific series in a specific chart:
 | `--chart-column-width` | `1rem` | Minimum width per column |
 | `--chart-donut-size` | `20rem` | Donut chart maximum diameter |
 | `--chart-donut-hole` | `30%` | Donut hole size (% of diameter) |
+| `--chart-gauge-size` | `20rem` | Gauge maximum width |
+| `--chart-gauge-hole` | `60%` | Gauge inner radius (% of outer radius) |
 
 ## Responsive Donut Charts
 
@@ -105,6 +109,24 @@ Donut charts automatically adapt using CSS container queries:
 - **Wide containers** (30rem+): Donut and legend side by side
 
 The donut scales to 80% of container width (minimum 8rem, maximum `--chart-donut-size`).
+
+## Gauge Charts
+
+Gauges set three properties on `.chart-gauge` that you can override per chart:
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `--gauge-fill` | `var(--chart-color-1)` | Filled portion of the arc |
+| `--gauge-track` | `var(--chart-bg)` | Unfilled portion of the arc |
+| `--gauge-target` | `currentColor` | Target marker |
+
+A gauge whose value is at or above its target gets the `chart-gauge-met` class:
+
+```css
+.chart-gauge.chart-gauge-met {
+  --gauge-fill: var(--chart-color-green);
+}
+```
 
 ## Per-Chart Styling
 

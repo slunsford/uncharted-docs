@@ -117,6 +117,10 @@ charts:
         returns: 8
 ```
 
+## Single-Value Charts
+
+[Gauge charts](/chart-types/#gauge-charts) show one value, so they don't use `file` or `data`. Set `value`, `min`, `max` and `target` directly on the chart in page frontmatter or a global YAML or JSON data file.
+
 ## CSV File Format
 
 CSV files use the first column as labels and subsequent columns as data series. Column names become legend labels by default.
